@@ -1,0 +1,12 @@
+{
+  "_comment": "Access control list (ACL) for every document: which organisation (tenant) owns it and which department may read it. 'public' = everyone in that tenant. A document missing from this file is readable by NOBODY (fail closed).",
+  "city_hospital__stroke_protocol.pdf":          {"tenant": "city_hospital", "department": "clinical"},
+  "city_hospital__head_injury_guideline.pdf":    {"tenant": "city_hospital", "department": "clinical"},
+  "city_hospital__billing_policy.pdf":           {"tenant": "city_hospital", "department": "billing"},
+  "city_hospital__hr_salary_bands.pdf":          {"tenant": "city_hospital", "department": "hr"},
+  "city_hospital__patient_discharge_leaflet.pdf":{"tenant": "city_hospital", "department": "public"},
+  "city_hospital__cafeteria_and_facilities.pdf": {"tenant": "city_hospital", "department": "public"},
+  "green_valley__diabetes_management.pdf":       {"tenant": "green_valley",  "department": "clinical"},
+  "green_valley__billing_insurance.pdf":         {"tenant": "green_valley",  "department": "billing"},
+  "green_valley__visitor_guide.pdf":             {"tenant": "green_valley",  "department": "public"}
+}

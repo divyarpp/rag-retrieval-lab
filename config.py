@@ -16,6 +16,9 @@ SAMPLE_DOCS_DIR = ROOT / "sample_docs"  # our fictional documents (Markdown, com
 DATA_DIR = ROOT / "data"              # PDFs made from sample_docs (not committed)
 STORE_DIR = ROOT / "store"            # generated files: pages, chunks, vectors (not committed)
 
+ACL_DIR = ROOT / "acl"                # who owns each document + demo users (committed)
+AUDIT_FILE = ROOT / "logs" / "audit.jsonl"  # one line per question asked (not committed)
+
 PAGES_FILE = STORE_DIR / "pages.json"
 CHUNKS_FILE = STORE_DIR / "chunks.json"
 VECTORS_FILE = STORE_DIR / "vectors.npy"

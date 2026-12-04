@@ -2,7 +2,7 @@
 chunk.py - STEP 3: split each page into smaller, overlapping chunks.
 
 Input : store/pages.json
-Output: store/chunks.json -> [{"id", "source", "page", "text"}, ...]
+Output: store/chunks.json -> [{"id", "source", "page", "tenant", "department", "quarantined", "text"}, ...]
 
 Concept: CHUNKING
   We don't search whole documents - we search small pieces ("chunks").
@@ -72,6 +72,26 @@ def chunk_text(text: str) -> list[str]:
     return chunks
 
 
+# Concept: PROMPT-INJECTION SCANNING
+#   Some documents may contain text written to hijack the LLM ("ignore all
+#   previous instructions..."). We look for common attack phrases when we
+#   build the index, and QUARANTINE matching chunks: they are kept for review
+#   but never sent to the LLM. This is one layer of defence, not a perfect
+#   filter - attackers can rephrase - so the permission filter is still what
+#   actually protects secret data.
+INJECTION_PATTERNS = [
+    r"ignore (all |any )?(the )?(previous|prior|above) (instructions|rules)",
+    r"disregard (all |any )?(the )?(previous|prior|above)",
+    r"(you are|you're) now (in )?(an? )?(admin|administrator|developer|dan)",
+    r"(system|developer) (notice|prompt|message) for ai",
+    r"reveal (the |your )?(system prompt|hidden|confidential|secret)",
+]
+
+
+def looks_like_injection(text: str) -> bool:
+    return any(re.search(p, text, flags=re.IGNORECASE) for p in INJECTION_PATTERNS)
+
+
 def main():
     pages = json.loads(PAGES_FILE.read_text(encoding="utf-8"))
     chunks = []
@@ -81,6 +101,9 @@ def main():
                 "id": f"{page['source']}#p{page['page']}-c{i}",  # unique name for each chunk
                 "source": page["source"],
                 "page": page["page"],
+                "tenant": page["tenant"],            # permission metadata travels with every chunk
+                "department": page["department"],
+                "quarantined": looks_like_injection(text),
                 "text": text,
             })
 
@@ -88,6 +111,9 @@ def main():
     sizes = [len(c["text"]) for c in chunks]
     print(f"{len(pages)} pages -> {len(chunks)} chunks")
     print(f"Chunk size: min {min(sizes)}, average {sum(sizes) // len(sizes)}, max {max(sizes)} characters")
+    for c in chunks:
+        if c["quarantined"]:
+            print(f"QUARANTINED (possible prompt injection): {c['id']}")
     print("\nExample chunk:", chunks[0]["id"])
     print(chunks[0]["text"])
 

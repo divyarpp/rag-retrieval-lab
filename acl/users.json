@@ -1,0 +1,9 @@
+{
+  "_comment": "Demo users (all fictional). In a real system this comes from the company's login provider (SSO). Permissions are re-read on every request, so removing a department here takes effect immediately.",
+  "dr_anita":  {"name": "Dr. Anita Rao",   "tenant": "city_hospital", "role": "Stroke consultant",   "departments": ["clinical"]},
+  "rahul":     {"name": "Rahul Mehta",     "tenant": "city_hospital", "role": "Finance manager",     "departments": ["billing"]},
+  "priya":     {"name": "Priya Nair",      "tenant": "city_hospital", "role": "HR director",         "departments": ["hr"]},
+  "city_guest":{"name": "Visitor kiosk",   "tenant": "city_hospital", "role": "Public kiosk",        "departments": []},
+  "dr_meera":  {"name": "Dr. Meera Iyer",  "tenant": "green_valley",  "role": "Lead physician",      "departments": ["clinical"]},
+  "kavya":     {"name": "Kavya Reddy",     "tenant": "green_valley",  "role": "Clinic administrator","departments": ["billing"]}
+}
